@@ -7,4 +7,4 @@ FROM nginx:alpine
 WORKDIR /app
 COPY --from=builder /app/dist/ /var/www/nginx/html/
 EXPOSE 80
-CMD ["nginx","-g","deamon off;"]
+CMD ["nginx","-g","daemon off;"]
