@@ -1,26 +1,28 @@
-version: "3.9"
-
 services:
   backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
-   container_name: backend-container
-   ports:
-     - "8081:8080"
-   networks:
-     - mynet
+    image: premananddalvi2005/easycrud-backend:latest
+    container_name: backend-container
+    ports:
+      - "8081:8080"
+    networks:
+      - mynet
 
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+    image: premananddalvi2005/easycrud-frontend:latest
     container_name: frontend-container
     ports:
-      "80:80"
-    depends_on: backend
+      - "80:80"
+    depends_on:
+      - backend
     networks:
       - mynet
 
 networks:
   mynet:
+
